@@ -1,5 +1,207 @@
-# barber-manager
-Inicio projeto
+💈 BarberManager
+
+Sistema de gestão e frente de caixa para barbearias, desenvolvido como projeto acadêmico da disciplina Experiência Profissional - Fábrica de Software (190976).
+
+O projeto tem como objetivo desenvolver uma solução para auxiliar no gerenciamento de clientes, barbeiros, serviços, agendamentos, pagamentos e comissões, centralizando informações que fazem parte da rotina de uma barbearia.
+
+📚 Contexto Acadêmico
+Informação	Detalhe
+Instituição	UNIASSELVI
+Disciplina	Experiência Profissional - Fábrica de Software (190976)
+Professor	Everton Pereira da Cruz
+Avaliação	AV1
+Apresentação	09/10/2026
+
+Este projeto faz parte da avaliação da disciplina e será posteriormente utilizado como base para a implementação e desenvolvimento da aplicação na AV2.
+
+🎯 Objetivo
+
+Desenvolver um sistema para gerenciamento de uma barbearia, permitindo centralizar o controle de agendamentos, serviços, clientes, pagamentos e comissões dos barbeiros.
+
+O sistema deverá proporcionar uma visão organizada dos atendimentos e auxiliar no controle operacional da barbearia.
+
+🚀 Funcionalidades
+
+Entre as principais funcionalidades previstas estão:
+
+Cadastro de clientes
+
+Cadastro de barbeiros
+
+Cadastro de serviços
+
+Agendamento de horários
+
+Cancelamento de agendamentos
+
+Atualização do status do atendimento
+
+Registro de pagamentos
+
+Cálculo de comissões
+
+Controle básico do fluxo de caixa
+
+Persistência dos dados em banco de dados
+
+Consulta dos atendimentos e agendamentos
+
+👥 Usuários do Sistema
+
+O sistema será projetado considerando diferentes usuários e participantes da operação da barbearia:
+
+Cliente: realiza e acompanha seus agendamentos;
+Recepcionista: gerencia agenda, clientes, serviços e pagamentos;
+Barbeiro: consulta seus atendimentos e acompanha suas comissões;
+Administrador: gerencia as informações gerais do sistema.
+🧩 Principais Módulos
+📅 Agenda
+
+Responsável pelo gerenciamento dos horários e atendimentos.
+
+Possíveis estados de um agendamento:
+
+Agendado → Em andamento → Finalizado
+
+Também deverá ser possível realizar o cancelamento de um agendamento.
+
+💰 Frente de Caixa
+
+Responsável pelo fechamento dos atendimentos e registro dos pagamentos.
+
+O módulo deverá permitir:
+
+Identificar o serviço realizado;
+Calcular o valor do atendimento;
+Registrar o pagamento;
+Calcular a comissão do barbeiro;
+Finalizar o atendimento.
+👤 Cadastro
+
+Responsável pelo gerenciamento das informações de:
+
+Clientes;
+Barbeiros;
+Serviços;
+Usuários.
+🏗️ Arquitetura e Modelagem
+
+O projeto será documentado utilizando modelagem UML, contemplando:
+
+Diagrama de Casos de Uso;
+Diagrama de Atividades;
+Diagrama de Classes;
+Modelagem da Base de Dados.
+
+Os diagramas serão desenvolvidos utilizando o draw.io / diagrams.net e versionados no GitHub.
+
+🗄️ Banco de Dados
+
+O sistema utilizará um banco de dados relacional para persistência das informações.
+
+A modelagem deverá contemplar entidades relacionadas a:
+
+Usuários
+   │
+   ├── Clientes
+   └── Barbeiros
+
+Agendamentos
+   ├── Cliente
+   ├── Barbeiro
+   └── Serviço
+
+Pagamentos
+   ├── Agendamento
+   └── Serviço
+
+A estrutura definitiva será definida durante a etapa de modelagem do projeto.
+
+🛠️ Tecnologias
+
+As tecnologias serão definidas durante o desenvolvimento do projeto.
+
+Previstas
+Linguagem: a definir
+Frontend: a definir
+Backend: a definir
+Banco de dados: MySQL
+Modelagem: draw.io
+Versionamento: Git / GitHub
+📐 Documentação
+
+Os documentos e diagramas do projeto estão organizados no diretório docs/.
+
+Documentação prevista
+
+Termo de Abertura de Projeto/Software (TAP)
+
+Diagrama de Casos de Uso
+
+Diagrama de Atividades
+
+Diagrama de Classes
+
+Modelagem do Banco de Dados
+
+Apresentação em PDF
+
+🌿 Estratégia de Branches
+
+O desenvolvimento será realizado utilizando Git e GitHub.
+
+A branch principal será:
+
+main
+
+Cada integrante deverá possuir uma branch própria para desenvolvimento.
+
+Exemplo:
+
+main
+├── rafael
+└── filipe
+
+As alterações deverão ser versionadas durante o desenvolvimento do projeto.
+
+👨‍💻 Equipe
+Integrante	Responsabilidades
+Filipe Paiano	A definir
+Membro 2	A definir
+Membro 3	A definir
+
+As responsabilidades serão definidas e atualizadas conforme a divisão das atividades do projeto.
+
+📅 Macro-Cronograma
+Período	Atividade
+Quinzena 1	Definição do TAP e Diagrama de Casos de Uso
+Quinzena 2	Diagrama de Atividades e Diagrama de Classes
+Quinzena 3	Configuração do banco de dados e repositório
+Quinzena 4	Desenvolvimento da interface e funcionalidades
+Quinzena 5	Integração, testes e preparação da apresentação
+📦 Entregáveis
+
+O projeto deverá produzir os seguintes entregáveis:
+
+TAP
+Diagrama de Casos de Uso
+Diagrama de Atividades
+Diagrama de Classes
+Modelagem do Banco de Dados
+Sistema funcional
+Apresentação em PDF
+Repositório GitHub versionado
+📖 Referências
+
+A documentação acadêmica seguirá as orientações apresentadas pelo professor e as referências indicadas na avaliação.
+
+TERRIBILI FILHO, Armando. Gerenciamento de projetos em 7 passos: viabilidade, planejamento e execução. 2. ed. Rio de Janeiro: Alta Books, 2025.
+FOWLER, Martin. UML essencial. 3. ed. Porto Alegre: Bookman, 2011.
+📌 Status
+
+Em desenvolvimento — AV1
+
+O projeto encontra-se na etapa de planejamento e documentação, com posterior implementação prevista para a AV2.
 
 
 ## Orientações Professor
