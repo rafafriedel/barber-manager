@@ -1,2 +1,483 @@
 # barber-manager
 Inicio projeto
+
+
+## Orientações Professor
+
+# Avaliação de Aprendizagem — Fábrica de Software
+
+## 📚 Informações da Disciplina
+
+* **Disciplina:** Experiência Profissional - Fábrica de Software (190976)
+* **Professor:** Everton Pereira da Cruz
+* **Data máxima de entrega:** 02/09/2026
+* **Data de apresentação:** 09/10/2026
+* **Valor da avaliação:** 10,0 pontos
+* **Peso:** 70%
+
+## 👥 Equipe
+
+A equipe deve ser formada por **2 ou 3 estudantes**.
+
+### Integrantes
+
+* **Estudante 1:** ______________________________________________
+* **Estudante 2:** ______________________________________________
+* **Estudante 3:** ______________________________________________
+
+---
+
+# 📋 Descrição da Avaliação
+
+A avaliação AV1 consiste em **criar, documentar e apresentar um projeto de um sistema funcional**, responsável por gerenciar e processar informações relacionadas a uma necessidade real de determinado público.
+
+### Exemplos de sistemas
+
+* Sistema de frente de caixa (PDV);
+* Sistema de gerenciamento de alunos;
+* Sistema de gerenciamento de professores;
+* Sistema de gerenciamento de disciplinas;
+* Sistema de gerenciamento de cursos;
+* Sistema de gerenciamento de aulas;
+* Entre outros sistemas que atendam a uma necessidade real.
+
+O sistema deverá ser estruturado utilizando:
+
+* Classes;
+* Interfaces;
+* Enumerações, quando necessário;
+* Interfaces gráficas;
+* Banco de dados;
+* Diagramas UML;
+* Documentação técnica.
+
+A implementação poderá ser realizada em qualquer linguagem de programação, como:
+
+* Java;
+* PHP;
+* JavaScript;
+* Python;
+* Ou outra linguagem adequada.
+
+> **Observação:** a implementação do sistema será avaliada na **AV2** e deverá estar disponível para testes nessa etapa.
+
+---
+
+# 🗄️ Persistência de Dados
+
+O sistema deverá persistir suas informações (estados) em um banco de dados.
+
+Podem ser utilizados bancos como:
+
+* MySQL;
+* Outro banco de dados adequado e disponibilizado remotamente.
+
+---
+
+# 📊 Critérios de Avaliação
+
+A nota da equipe será composta pelos seguintes critérios:
+
+| Critério                                    |     Peso |
+| ------------------------------------------- | -------: |
+| Termo de Abertura de Projeto/Software (TAP) |      10% |
+| Diagrama de Casos de Uso                    |      30% |
+| Diagrama de Atividades                      |      30% |
+| Diagrama de Classes e Base de Dados         |      20% |
+| Apresentação e questionamentos              |      10% |
+| **Total**                                   | **100%** |
+
+---
+
+# 📄 1. Termo de Abertura de Projeto/Software (TAP)
+
+O TAP corresponde a **10% da avaliação** e deverá conter os seguintes elementos:
+
+### 1.1 Título do Software
+
+O título deve apresentar, de forma sucinta, o nome do software e fornecer um entendimento básico sobre sua finalidade.
+
+### 1.2 Patrocinador (Sponsor)
+
+Identificar o patrocinador do software, ou seja, aquele que apoia financeira e/ou politicamente (por meio de poder ou influência) a realização do projeto.
+
+### 1.3 Justificativa
+
+Apresentar:
+
+* A situação atual;
+* Os problemas existentes;
+* A necessidade de execução do software.
+
+A justificativa deve demonstrar a razão pela qual o projeto deve ser desenvolvido.
+
+### 1.4 Objetivo Geral
+
+Descrever o objetivo geral esperado com o desenvolvimento do software.
+
+### 1.5 Objetivos Específicos
+
+Definir as metas parciais que deverão ser alcançadas durante o desenvolvimento do software.
+
+### 1.6 Benefícios
+
+Apresentar os benefícios proporcionados pelo software, considerando:
+
+* Benefícios de curto prazo;
+* Benefícios de médio prazo;
+* Benefícios quantificáveis, sempre que possível;
+* Benefícios intangíveis.
+
+### 1.7 Descrição do Software
+
+Realizar uma breve descrição do sistema, apresentando suas principais funcionalidades e sua finalidade.
+
+### 1.8 Stakeholders
+
+Identificar os principais interessados e envolvidos no projeto, tais como:
+
+* Clientes;
+* Usuários;
+* Parceiros de negócio;
+* Fornecedores;
+* Mídia;
+* Governo;
+* Outros envolvidos relevantes.
+
+### 1.9 Premissas
+
+Registrar as informações que serão consideradas como **verdadeiras** para o planejamento do projeto.
+
+### 1.10 Restrições
+
+Identificar possíveis limitações relacionadas a:
+
+* Recursos financeiros;
+* Prazos;
+* Recursos humanos;
+* Especializações necessárias;
+* Quantidade de pessoas;
+* Logística;
+* Materiais;
+* Outros recursos necessários.
+
+### 1.11 Estimativa de Investimentos
+
+Apresentar uma estimativa dos investimentos necessários para o projeto, mesmo que possua baixo nível de precisão.
+
+Recomenda-se utilizar **3 ou 4 grupos principais**, apresentando o total estimado.
+
+### 1.12 Estimativa de Prazo
+
+Apresentar uma estimativa de prazo para conclusão dos objetivos definidos, podendo utilizar meses como unidade de medida.
+
+### 1.13 Fatores Críticos de Sucesso (FCS)
+
+Identificar os fatores indispensáveis para que o projeto tenha sucesso.
+
+Podem incluir:
+
+* Recursos financeiros;
+* Conhecimento técnico;
+* Recursos humanos;
+* Infraestrutura;
+* Tecnologia;
+* Entre outros.
+
+### 1.14 Principais Riscos e Oportunidades
+
+Identificar:
+
+**Riscos**
+
+* Ameaças que podem impactar negativamente o projeto;
+* Problemas técnicos;
+* Restrições de recursos;
+* Atrasos;
+* Outros fatores de impacto negativo.
+
+**Oportunidades**
+
+* Fatores que podem impactar positivamente o projeto;
+* Melhorias de processo;
+* Possibilidades de expansão;
+* Redução de custos;
+* Outras oportunidades identificadas.
+
+### 1.15 Macro-Cronograma
+
+Apresentar as principais entregas do projeto e a estimativa de quando cada uma será realizada.
+
+> **Importante:** o macro-cronograma não deve apresentar datas específicas. Deve utilizar uma numeração sequencial relacionada ao início do projeto.
+
+Exemplo:
+
+| Entrega                    | Período     |
+| -------------------------- | ----------- |
+| Levantamento de requisitos | Quinzena 1  |
+| Modelagem inicial          | Quinzena 3  |
+| Diagramas UML              | Quinzena 5  |
+| Desenvolvimento inicial    | Quinzena 7  |
+| Testes                     | Quinzena 9  |
+| Apresentação               | Quinzena 10 |
+
+---
+
+# 🔵 2. Diagrama de Casos de Uso
+
+**Peso: 30%**
+
+O sistema deverá ser descrito por meio de um **Diagrama de Casos de Uso**, representando as funcionalidades do sistema e suas interações com os atores.
+
+O diagrama deverá:
+
+* Representar os principais atores;
+* Representar as funcionalidades do sistema;
+* Demonstrar as interações entre atores e funcionalidades;
+* Estar relacionado aos requisitos e ao funcionamento esperado do sistema.
+
+---
+
+# 🟢 3. Diagrama de Atividades
+
+**Peso: 30%**
+
+O sistema deverá ser descrito por meio de **Diagramas de Atividades**, representando os fluxos das principais funcionalidades.
+
+Os diagramas devem demonstrar, quando aplicável:
+
+* Início do processo;
+* Atividades;
+* Decisões;
+* Fluxos alternativos;
+* Processamentos;
+* Encerramento do processo.
+
+---
+
+# 🟠 4. Diagrama de Classes e Base de Dados
+
+**Peso: 20%**
+
+Deverá ser elaborado um **Diagrama de Classes**, representando a estrutura do sistema.
+
+O diagrama poderá conter:
+
+* Classes;
+* Atributos;
+* Métodos;
+* Relacionamentos;
+* Interfaces;
+* Herança;
+* Enumerações;
+* Outras estruturas necessárias.
+
+Também deverá ser apresentada a estrutura da **base de dados** utilizada pelo sistema.
+
+---
+
+# 🎨 Ferramenta para os Diagramas
+
+Os diagramas que compõem e gerenciam as funcionalidades do sistema deverão ser criados utilizando o software gratuito **draw.io**.
+
+* [draw.io / diagrams.net](https://app.diagrams.net/)
+
+O software possui:
+
+* Versão online;
+* Versão desktop.
+
+Todos os diagramas também deverão ser **versionados no GitHub**.
+
+---
+
+# 🐙 Versionamento com GitHub
+
+O projeto deverá ser hospedado em um **repositório privado no GitHub**, com permissão de acesso para o docente.
+
+Cada membro da equipe deverá possuir:
+
+* Sua própria conta no GitHub;
+* Uma conta adicional destinada ao projeto, conforme orientação da avaliação.
+
+## Branches
+
+O repositório deverá possuir, no mínimo:
+
+* `main`;
+* Um branch para cada estudante da equipe.
+
+### Exemplo
+
+```text
+main
+├── estudante-1
+├── estudante-2
+└── estudante-3
+```
+
+Cada membro deverá utilizar seu branch para realizar o versionamento das atividades do projeto.
+
+O GitHub deverá ser utilizado para facilitar o desenvolvimento descentralizado da documentação e do projeto.
+
+> **Para a entrega:** informar apenas o GitHub do projeto da equipe. O docente irá navegar pelos branches dos membros da equipe.
+
+---
+
+# 📝 Trabalho Escrito
+
+O trabalho escrito deverá contemplar os itens:
+
+* Termo de Abertura de Projeto/Software (TAP);
+* Diagrama de Casos de Uso;
+* Diagrama de Atividades;
+* Diagrama de Classes;
+* Base de dados.
+
+O documento deverá ser elaborado utilizando:
+
+* **Microsoft Word**, com extensão `.doc`; ou
+* **LibreOffice Writer**, com extensão `.odt`.
+
+O trabalho deverá seguir as **normas ABNT para trabalhos acadêmicos**.
+
+Posteriormente, o documento deverá ser anexado à produção acadêmica.
+
+---
+
+# 📦 Entrega
+
+O trabalho completo deverá ser compactado e enviado pela produção acadêmica.
+
+### Conteúdo da entrega
+
+O arquivo compactado deverá conter:
+
+* Trabalho escrito;
+* TAP;
+* Diagramas desenvolvidos no draw.io;
+* Apresentação;
+* Outros arquivos necessários à documentação do projeto.
+
+A entrega deverá ser realizada por **apenas um estudante da equipe**.
+
+Na produção acadêmica, deverão ser informados:
+
+* Nome completo do estudante responsável pela entrega;
+* Nome completo dos demais integrantes;
+* Turmas dos integrantes.
+
+---
+
+# 🎤 Apresentação
+
+A equipe deverá preparar uma apresentação utilizando:
+
+* Microsoft PowerPoint; ou
+* LibreOffice Impress.
+
+Após a elaboração, a apresentação deverá ser convertida para **PDF**.
+
+A apresentação deverá:
+
+* Descrever o sistema;
+* Apresentar suas funcionalidades;
+* Demonstrar as telas do sistema;
+* Utilizar prints das telas durante a execução.
+
+O PDF da apresentação deverá ser compactado em formato `.zip` e enviado pela produção acadêmica, utilizando o **nome completo do estudante** no arquivo.
+
+---
+
+# 🖼️ Otimização das Imagens
+
+> **IMPORTANTE**
+
+As imagens utilizadas na documentação e apresentação deverão ser trabalhadas no **Microsoft Paint**, reduzindo seu tamanho para evitar arquivos excessivamente grandes.
+
+O arquivo `.zip` final deverá respeitar o limite de:
+
+**10 MB**
+
+estabelecido pela produção acadêmica.
+
+---
+
+# 👨‍💻 Participação Individual
+
+> **IMPORTANTE**
+
+Haverá **questões individuais** para os participantes da equipe.
+
+Cada estudante deverá demonstrar conhecimento sobre o desenvolvimento realizado pela equipe, não sendo suficiente que apenas um integrante conheça o projeto.
+
+A nota final da apresentação será obtida a partir da **média das notas individuais dos estudantes** durante a apresentação e questionamentos.
+
+---
+
+# 🧩 Responsabilidades da Equipe
+
+A documentação deverá deixar claro **qual membro da equipe será responsável por cada atividade de implementação**.
+
+Exemplo:
+
+| Atividade      | Responsável |
+| -------------- | ----------- |
+| Backend        | Estudante 1 |
+| Frontend       | Estudante 2 |
+| Banco de dados | Estudante 3 |
+| Documentação   | Estudante 1 |
+| Diagramas UML  | Estudante 2 |
+| Testes         | Estudante 3 |
+
+A divisão pode ser adaptada conforme as necessidades do projeto.
+
+---
+
+# 🚀 Relação com a AV2
+
+A documentação UML possui importância fundamental para a continuidade do projeto.
+
+O desenvolvimento da aplicação na **AV2** deverá partir da documentação produzida nesta avaliação.
+
+Por se tratar de um trabalho em equipe, a documentação deverá permitir:
+
+* Compreender o funcionamento do sistema;
+* Facilitar o desenvolvimento da aplicação;
+* Organizar as responsabilidades;
+* Definir claramente as atividades de implementação;
+* Servir como base para a concretização do software.
+
+---
+
+# 📚 Referências Indicadas na Avaliação
+
+### Gerenciamento de Projetos
+
+> TERRIBILI FILHO, Armando. *Gerenciamento de projetos em 7 passos: viabilidade, planejamento e execução*. 2. ed. Rio de Janeiro: Editora Alta Books, 2025. p. 20.
+
+### UML — Casos de Uso
+
+> FOWLER, Martin. *UML essencial*. 3. ed. Porto Alegre: Bookman, 2011. p. 106.
+
+### UML — Atividades
+
+> FOWLER, Martin. *UML essencial*. 3. ed. Porto Alegre: Bookman, 2011. p. 119.
+
+### UML — Classes
+
+> FOWLER, Martin. *UML essencial*. 3. ed. Porto Alegre: Bookman, 2011. p. 77.
+
+---
+
+# 💭 Mensagem para Reflexão
+
+> “Tudo o que é possível de ser imaginado é uma imagem da verdade”.
+>
+> **William Blake**
+
+---
+
+# 💬 Dúvidas
+
+Dúvidas relacionadas ao desenvolvimento do trabalho poderão ser esclarecidas com o professor ao longo das aulas.
