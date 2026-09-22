@@ -1,0 +1,2 @@
+# barber-manager
+Inicio projeto
