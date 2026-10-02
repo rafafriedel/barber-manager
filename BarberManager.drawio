@@ -1,0 +1,187 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="barbermanager-uc" name="BarberManager - Casos de Uso">
+    <mxGraphModel dx="1200" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Fronteira do sistema -->
+        <mxCell id="sys" value="BarberManager" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="220" y="150" width="760" height="1000" as="geometry" />
+        </mxCell>
+
+        <!-- Atores -->
+        <mxCell id="au" value="&lt;i&gt;Usuário&lt;/i&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="570" y="20" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ab" value="Barbeiro" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="aa" value="Administrador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="900" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ac" value="Cliente" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="600" width="40" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Casos de uso: comum -->
+        <mxCell id="ucLogin" value="Fazer Login" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="190" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Casos de uso: Barbeiro -->
+        <mxCell id="ucAgenda" value="Consultar Agenda do Dia" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="300" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucConcluir" value="Concluir Atendimento" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="420" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHorario" value="Registrar Horário de Trabalho" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="540" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Casos de uso: Administrador -->
+        <mxCell id="ucCadBarb" value="Cadastrar Barbeiro" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="660" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucCadServ" value="Cadastrar Serviços" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="770" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucGerFila" value="Gerenciar Fila de Espera" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="880" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucRel" value="Gerar Relatórios" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="990" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Casos de uso: Cliente -->
+        <mxCell id="ucCadastrar" value="Cadastrar-se" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="290" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucPosicao" value="Consultar Posição na Fila" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="400" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucAgendar" value="Agendar Horário" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="510" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucEntrarFila" value="Entrar na Fila de Espera" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="640" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucCancelar" value="Cancelar Agendamento" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="750" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHistorico" value="Consultar Histórico de Serviços" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="860" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Generalização: Barbeiro, Administrador e Cliente -> Usuário -->
+        <mxCell id="g1" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ab" target="au">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="60" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g2" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="aa" target="au">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="940" />
+              <mxPoint x="40" y="40" />
+              <mxPoint x="560" y="40" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g3" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ac" target="au">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="60" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Usuário -> Fazer Login -->
+        <mxCell id="a0" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="au" target="ucLogin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Associações: Barbeiro -->
+        <mxCell id="a1" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="ab" target="ucAgenda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="ab" target="ucConcluir">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="ab" target="ucHorario">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Associações: Administrador -->
+        <mxCell id="a4" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="aa" target="ucCadBarb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="aa" target="ucCadServ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="aa" target="ucGerFila">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="aa" target="ucRel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8" value="" style="endArrow=none;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="aa" target="ucCancelar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="1110" />
+              <mxPoint x="580" y="1110" />
+              <mxPoint x="580" y="785" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a9" value="" style="endArrow=none;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="aa" target="ucHistorico">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="1130" />
+              <mxPoint x="620" y="1130" />
+              <mxPoint x="620" y="895" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Associações: Cliente -->
+        <mxCell id="a10" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="ac" target="ucCadastrar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a11" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="ac" target="ucPosicao">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a12" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="ac" target="ucAgendar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a13" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="ac" target="ucEntrarFila">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a14" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="ac" target="ucCancelar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a15" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="ac" target="ucHistorico">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Include: Concluir Atendimento -> Consultar Agenda do Dia -->
+        <mxCell id="inc1" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;labelBackgroundColor=default;" edge="1" parent="1" source="ucConcluir" target="ucAgenda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Extend: Entrar na Fila de Espera -> Agendar Horário -->
+        <mxCell id="ext1" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;labelBackgroundColor=default;" edge="1" parent="1" source="ucEntrarFila" target="ucAgendar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Extend: Cadastrar-se -> Fazer Login -->
+        <mxCell id="ext2" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;labelBackgroundColor=default;" edge="1" parent="1" source="ucCadastrar" target="ucLogin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
