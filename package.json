@@ -1,0 +1,24 @@
+{
+  "name": "barber-manager",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @barber/api",
+    "dev:web": "npm run dev -w @barber/web",
+    "build": "npm run build -w @barber/api && npm run build -w @barber/web",
+    "test": "npm run test -w @barber/api",
+    "lint": "npm run lint --workspaces --if-present",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "prisma:migrate": "npm run prisma:migrate -w @barber/api",
+    "prisma:seed": "npm run prisma:seed -w @barber/api"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "typescript": "^5.9.3"
+  }
+}
