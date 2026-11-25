@@ -119,15 +119,60 @@ A estrutura definitiva será definida durante a etapa de modelagem do projeto.
 
 🛠️ Tecnologias
 
-As tecnologias serão definidas durante o desenvolvimento do projeto.
-
-Previstas
-Linguagem: a definir
-Frontend: a definir
-Backend: a definir
-Banco de dados: MySQL
+Linguagem: TypeScript (front-end e back-end)
+Frontend: React + Vite + Tailwind CSS + React Router + TanStack Query (apps/web)
+Backend: Node.js + Express + Zod + Prisma (apps/api)
+Banco de dados: MySQL 8
+Autenticação: JWT + bcrypt
+Testes: Vitest + Supertest
 Modelagem: draw.io
 Versionamento: Git / GitHub
+
+🧱 Arquitetura
+
+Monorepo (npm workspaces) com dois aplicativos:
+
+apps/api — back-end em camadas (Clean Architecture simplificada):
+  domain          → entidades, regras de negócio puras, erros e interfaces de repositório (sem framework)
+  application     → casos de uso (um por funcionalidade do diagrama de casos de uso) e autorização por perfil
+  infrastructure  → Prisma/MySQL, JWT, bcrypt, relógio, configuração (implementam as interfaces do domínio)
+  presentation    → rotas Express, validação com Zod e tratamento de erros
+  container.ts    → composition root (injeção de dependência manual)
+
+apps/web — front-end organizado por funcionalidade (features/auth, agendamentos, fila, barbeiros, servicos, relatorios).
+
+Decisões importantes:
+- Dependências apontam para dentro (presentation/infrastructure → application → domain); os casos de uso são testados com repositórios em memória.
+- Agendamento sem conflito: criação em transação com lock da linha do barbeiro (SELECT ... FOR UPDATE), evitando double-booking sob concorrência.
+- Valores monetários trafegam em centavos (inteiros) e o valor do serviço é gravado no agendamento; o banco usa DECIMAL(8,2).
+- Máquinas de estado no domínio: Agendamento (PENDENTE → CONFIRMADO → CONCLUIDO / CANCELADO) e Fila (AGUARDANDO → EM_ATENDIMENTO → ATENDIDO / DESISTIU).
+- Autorização por perfil (CLIENTE, BARBEIRO, ADMINISTRADOR) na API; o front-end apenas esconde o que o usuário não pode usar.
+
+▶️ Como executar localmente
+
+Pré-requisitos: Node 20+ e Docker.
+
+1. npm install
+2. npm run db:up                          (sobe o MySQL na porta 3307)
+3. cp apps/api/.env.example apps/api/.env   (e ajuste o JWT_SECRET)
+4. cp apps/web/.env.example apps/web/.env
+5. npm run prisma:migrate && npm run prisma:seed
+6. npm run dev:api   (http://localhost:3333)   e, em outro terminal,   npm run dev:web   (http://localhost:5173)
+
+Banco de dados: o esquema segue o "Modelo de Banco de Dados" do documento (tabelas usuario, barbeiro, servico, horario_trabalho, agendamento e fila_espera, em snake_case; barbeiro.id_barbeiro é PK e FK de usuario). Acréscimos em relação ao documento: usuario.ativo, agendamento.valor, fila_espera.id_servico e fila_espera.id_barbeiro. A conversão entre o banco (DECIMAL, TIME, dia_semana 1–7) e o domínio (centavos, minutos, dia 0–6) fica em infrastructure/prisma/mappers.ts.
+
+Relatórios (administrador): atendimentos realizados, cancelamentos e ocupação por barbeiro (minutos agendados sobre o expediente do período).
+
+Usuários de demonstração (senha senha12345): admin@barbermanager.com, carlos@barbermanager.com (barbeiro), cliente@barbermanager.com.
+Testes: npm test (API) e npm run test -w @barber/web.
+
+☁️ Hospedagem sugerida
+
+- Front-end: Vercel (Root Directory apps/web; variável VITE_API_URL apontando para a API).
+- Back-end (Node): Render, Railway ou Fly.io (Root Directory apps/api; build: npm install && npm run build; start: npm run start:prod). A Vercel não é ideal para este back-end por ser um servidor Express de longa duração com pool de conexões.
+- Banco MySQL: Railway, Aiven (plano gratuito) ou PlanetScale/TiDB Cloud. Use a URL fornecida em DATABASE_URL.
+- Variáveis da API em produção: NODE_ENV=production, DATABASE_URL, JWT_SECRET (32+ caracteres aleatórios), CORS_ORIGINS (URL da Vercel) e TZ_OFFSET_MINUTES.
+
 📐 Documentação
 
 Os documentos e diagramas do projeto estão organizados no diretório docs/.

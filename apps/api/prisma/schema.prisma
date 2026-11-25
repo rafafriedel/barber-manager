@@ -1,0 +1,126 @@
+// Esquema alinhado ao "Modelo de Banco de Dados" do documento (tabelas e colunas em snake_case).
+// Acréscimos em relação ao documento: usuario.ativo, agendamento.valor, fila_espera.id_servico e fila_espera.id_barbeiro.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Perfil {
+  ADMINISTRADOR
+  BARBEIRO
+  CLIENTE
+}
+
+enum StatusAgendamento {
+  PENDENTE
+  CONFIRMADO
+  CONCLUIDO
+  CANCELADO
+}
+
+enum StatusFila {
+  AGUARDANDO
+  EM_ATENDIMENTO
+  ATENDIDO
+  DESISTIU
+}
+
+model Usuario {
+  id        Int     @id @default(autoincrement()) @map("id_usuario")
+  nome      String  @db.VarChar(120)
+  email     String  @unique @db.VarChar(120)
+  senhaHash String  @map("senha") @db.VarChar(255)
+  telefone  String  @db.VarChar(20)
+  perfil    Perfil  @map("tipo")
+  ativo     Boolean @default(true)
+
+  barbeiro     Barbeiro?
+  agendamentos Agendamento[]
+  filaEspera   FilaEspera[]
+
+  @@map("usuario")
+}
+
+/// Subtipo de usuario: a PK é também FK para usuario.id_usuario.
+model Barbeiro {
+  id                 Int     @id @map("id_barbeiro")
+  especialidade      String  @map("especialidades") @db.VarChar(200)
+  comissaoPercentual Decimal @map("comissao_percentual") @db.Decimal(5, 2)
+
+  usuario      Usuario           @relation(fields: [id], references: [id])
+  horarios     HorarioTrabalho[]
+  agendamentos Agendamento[]
+  filaEspera   FilaEspera[]
+
+  @@map("barbeiro")
+}
+
+model HorarioTrabalho {
+  id         Int      @id @default(autoincrement()) @map("id_horario")
+  barbeiroId Int      @map("id_barbeiro")
+  /// 1 a 7 (1 = segunda ... 7 = domingo)
+  diaSemana  Int      @map("dia_semana")
+  horaInicio DateTime @map("hora_inicio") @db.Time(0)
+  horaFim    DateTime @map("hora_fim") @db.Time(0)
+
+  barbeiro Barbeiro @relation(fields: [barbeiroId], references: [id], onDelete: Cascade)
+
+  @@index([barbeiroId, diaSemana])
+  @@map("horario_trabalho")
+}
+
+model Servico {
+  id             Int     @id @default(autoincrement()) @map("id_servico")
+  nome           String  @db.VarChar(100)
+  duracaoMinutos Int     @map("duracao_minutos")
+  preco          Decimal @db.Decimal(8, 2)
+  ativo          Boolean @default(true)
+
+  agendamentos Agendamento[]
+  filaEspera   FilaEspera[]
+
+  @@map("servico")
+}
+
+model Agendamento {
+  id         Int               @id @default(autoincrement()) @map("id_agendamento")
+  data       DateTime          @db.Date
+  horaInicio DateTime          @map("hora_inicio") @db.Time(0)
+  horaFim    DateTime          @map("hora_fim") @db.Time(0)
+  clienteId  Int               @map("id_cliente")
+  barbeiroId Int               @map("id_barbeiro")
+  servicoId  Int               @map("id_servico")
+  /// Valor do serviço no momento do agendamento (preserva o histórico se o preço mudar).
+  valor      Decimal           @db.Decimal(8, 2)
+  status     StatusAgendamento
+
+  cliente  Usuario  @relation(fields: [clienteId], references: [id])
+  barbeiro Barbeiro @relation(fields: [barbeiroId], references: [id])
+  servico  Servico  @relation(fields: [servicoId], references: [id])
+
+  @@index([barbeiroId, data])
+  @@index([clienteId])
+  @@map("agendamento")
+}
+
+model FilaEspera {
+  id          Int        @id @default(autoincrement()) @map("id_fila")
+  clienteId   Int        @map("id_cliente")
+  horaChegada DateTime   @default(now()) @map("hora_chegada")
+  status      StatusFila
+  servicoId   Int        @map("id_servico")
+  /// Preenchido quando um barbeiro chama o cliente.
+  barbeiroId  Int?       @map("id_barbeiro")
+
+  cliente  Usuario   @relation(fields: [clienteId], references: [id])
+  servico  Servico   @relation(fields: [servicoId], references: [id])
+  barbeiro Barbeiro? @relation(fields: [barbeiroId], references: [id])
+
+  @@index([status, horaChegada])
+  @@map("fila_espera")
+}
