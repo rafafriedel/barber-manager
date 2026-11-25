@@ -1,0 +1,20 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: barber-manager-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: barber_manager
+    ports:
+      - "3307:3306"
+    volumes:
+      - barber-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  barber-db-data:
