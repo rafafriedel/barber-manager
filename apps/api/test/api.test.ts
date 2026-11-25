@@ -211,4 +211,12 @@ describe('API BarberManager', () => {
       await request(app).get('/fila/minha-posicao').set(auth(cliente)).expect(404);
     });
   });
+
+  it('expõe a documentação OpenAPI em /docs.json e a interface Swagger em /docs', async () => {
+    const { app } = await iniciar();
+    const spec = await request(app).get('/docs.json').expect(200);
+    expect(spec.body.openapi).toMatch(/^3\./);
+    expect(Object.keys(spec.body.paths)).toContain('/auth/login');
+    await request(app).get('/docs/').expect(200).expect('Content-Type', /html/);
+  });
 });
