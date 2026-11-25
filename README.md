@@ -121,7 +121,7 @@ A estrutura definitiva será definida durante a etapa de modelagem do projeto.
 
 Linguagem: TypeScript (front-end e back-end)
 Frontend: React + Vite + Tailwind CSS + React Router + TanStack Query (apps/web)
-Backend: Node.js + Express + Zod + Prisma (apps/api)
+Backend: Node.js + Express + Zod + Prisma + Swagger UI / OpenAPI (apps/api)
 Banco de dados: MySQL 8
 Autenticação: JWT + bcrypt
 Testes: Vitest + Supertest
@@ -150,21 +150,129 @@ Decisões importantes:
 
 ▶️ Como executar localmente
 
-Pré-requisitos: Node 20+ e Docker.
+**Pré-requisitos** (instale antes de começar):
 
-1. npm install
-2. npm run db:up                          (sobe o MySQL na porta 3307)
-3. cp apps/api/.env.example apps/api/.env   (e ajuste o JWT_SECRET)
-4. cp apps/web/.env.example apps/web/.env
-5. npm run prisma:migrate && npm run prisma:seed
-6. npm run dev:api   (http://localhost:3333)   e, em outro terminal,   npm run dev:web   (http://localhost:5173)
+| Ferramenta | Versão | Observação |
+|---|---|---|
+| Node.js | 20.19+ (ou 22.12+); testado com 20.19.5 | Exigência do Vite 8. Recomenda-se instalar via [nvm](https://github.com/nvm-sh/nvm): `nvm install 20 && nvm use 20` |
+| npm | 10+ (já vem com o Node 20) | O projeto usa npm workspaces; não use yarn/pnpm |
+| Docker + Docker Compose | Docker 24+ e Compose v2 (`docker compose`) | Sobe o MySQL 8.4. Se preferir, use um MySQL 8 próprio e ajuste o `DATABASE_URL` |
+| Git | qualquer versão recente | Para clonar o repositório |
+
+Portas livres necessárias: **3333** (API), **5173** (front-end) e **3307** (MySQL no Docker).
+
+Confira o ambiente:
+
+```bash
+node -v             # v20.19.0 ou superior
+npm -v              # 10 ou superior
+docker --version
+docker compose version
+```
+
+**Passo a passo:**
+
+1. Clone o repositório e entre na pasta:
+
+   ```bash
+   git clone https://github.com/Rafael-Friedel-cad/barber-manager.git
+   cd barber-manager
+   ```
+
+2. Instale as dependências (uma única vez, na raiz; instala API e front-end):
+
+   ```bash
+   npm install
+   ```
+
+3. Suba o banco MySQL (container `barber-manager-db`, porta 3307, banco `barber_manager`, usuário `root`, senha `root`) e aguarde ficar `healthy`:
+
+   ```bash
+   npm run db:up
+   docker ps    # a coluna STATUS do barber-manager-db deve mostrar (healthy)
+   ```
+
+4. Crie os arquivos de variáveis de ambiente:
+
+   ```bash
+   cp apps/api/.env.example apps/api/.env
+   cp apps/web/.env.example apps/web/.env
+   ```
+
+   Em `apps/api/.env`, troque o `JWT_SECRET` por qualquer texto com 32+ caracteres (a API não inicia com um segredo menor). Os demais valores padrão já funcionam com o Docker do passo 3:
+
+   | Variável | Padrão | Descrição |
+   |---|---|---|
+   | `PORT` | `3333` | Porta da API |
+   | `DATABASE_URL` | `mysql://root:root@localhost:3307/barber_manager` | Conexão com o MySQL |
+   | `JWT_SECRET` | (obrigatório) | Segredo do token, mínimo de 32 caracteres |
+   | `JWT_EXPIRES_IN` | `8h` | Validade do token |
+   | `CORS_ORIGINS` | `http://localhost:5173` | Origens permitidas, separadas por vírgula |
+   | `TZ_OFFSET_MINUTES` | `-180` | Fuso da barbearia em relação ao UTC (Brasília = -180) |
+
+   Em `apps/web/.env`: `VITE_API_URL=http://localhost:3333` (URL da API).
+
+5. Crie as tabelas e popule os dados de demonstração:
+
+   ```bash
+   npm run prisma:migrate    # aplica as migrations
+   npm run prisma:seed       # cria usuários, barbeiros com horários e serviços
+   ```
+
+6. Inicie a API (terminal 1). Deve aparecer `BarberManager API ouvindo na porta 3333`:
+
+   ```bash
+   npm run dev:api
+   ```
+
+7. Inicie o front-end (terminal 2):
+
+   ```bash
+   npm run dev:web
+   ```
+
+8. Acesse:
+
+   | O quê | URL |
+   |---|---|
+   | Aplicação (front-end) | http://localhost:5173 |
+   | API | http://localhost:3333 |
+   | Documentação Swagger (todas as rotas) | http://localhost:3333/docs |
+   | Especificação OpenAPI (JSON) | http://localhost:3333/docs.json |
+   | Health check | http://localhost:3333/health |
+
+**Usuários de demonstração** (senha `senha12345`):
+
+| Perfil | E-mail |
+|---|---|
+| Administrador | admin@barbermanager.com |
+| Barbeiro | carlos@barbermanager.com ou rafael@barbermanager.com |
+| Cliente | cliente@barbermanager.com |
+
+**Testando as rotas no Swagger:** abra http://localhost:3333/docs, execute `POST /auth/login` com um dos usuários acima, copie o `token` da resposta, clique em **Authorize** (cadeado), cole o token e confirme. As rotas protegidas passam a funcionar; cada rota indica o perfil necessário. A especificação fica em `apps/api/src/presentation/http/openapi.ts`: ao criar ou alterar uma rota, atualize-a também.
+
+**Outros comandos úteis** (na raiz):
+
+| Comando | O que faz |
+|---|---|
+| `npm test` | Testes da API (Vitest + Supertest) |
+| `npm run test -w @barber/web` | Testes do front-end |
+| `npm run lint` | Verificação de tipos (API e front-end) |
+| `npm run build` | Build de produção (API e front-end) |
+| `npm run db:down` | Para o container do MySQL (os dados ficam no volume) |
+| `docker compose down -v` | Para o MySQL **e apaga os dados** (volume) |
+
+**Problemas comuns:**
+
+- `Variáveis de ambiente inválidas` ao iniciar a API: falta criar `apps/api/.env` ou o `JWT_SECRET` tem menos de 32 caracteres.
+- `Can't reach database server`: o MySQL ainda não está `healthy` ou não foi iniciado (`npm run db:up`); confirme a porta 3307 no `DATABASE_URL`.
+- `port is already allocated` / `EADDRINUSE`: outra aplicação usa a porta 3307, 3333 ou 5173; pare-a ou troque a porta (`PORT` na API, `ports` no `docker-compose.yml`).
+- Erro de versão do Node ao rodar o Vite: atualize para Node 20.19+ (`nvm install 20`).
+- Erro de CORS no navegador: confirme que `CORS_ORIGINS` contém exatamente a URL do front-end.
 
 Banco de dados: o esquema segue o "Modelo de Banco de Dados" do documento (tabelas usuario, barbeiro, servico, horario_trabalho, agendamento e fila_espera, em snake_case; barbeiro.id_barbeiro é PK e FK de usuario). Acréscimos em relação ao documento: usuario.ativo, agendamento.valor, fila_espera.id_servico e fila_espera.id_barbeiro. A conversão entre o banco (DECIMAL, TIME, dia_semana 1–7) e o domínio (centavos, minutos, dia 0–6) fica em infrastructure/prisma/mappers.ts.
 
 Relatórios (administrador): atendimentos realizados, cancelamentos e ocupação por barbeiro (minutos agendados sobre o expediente do período).
-
-Usuários de demonstração (senha senha12345): admin@barbermanager.com, carlos@barbermanager.com (barbeiro), cliente@barbermanager.com.
-Testes: npm test (API) e npm run test -w @barber/web.
 
 ☁️ Hospedagem sugerida
 
